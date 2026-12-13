@@ -1,0 +1,13 @@
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.idea/
+*.iml
+.env
+.env.*
+**/serviceAccountKey.json
+**/google-services.json
+**/GoogleService-Info.plist
+node_modules/
+.firebase/
