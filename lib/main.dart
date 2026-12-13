@@ -21,7 +21,11 @@ Future<void> main() async {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
   };
-  await FlowFirebase.instance.initializeRemoteConfig();
+  try {
+    await FlowFirebase.instance.initializeRemoteConfig();
+  } catch (e) {
+    debugPrint('Remote Config unavailable, using defaults: $e');
+  }
   runApp(const FlowStateApp());
 }
 
@@ -132,6 +136,7 @@ class TaskDetails extends StatefulWidget {const TaskDetails({super.key,required 
   @override State<TaskDetails> createState()=>_TaskDetailsState();}
 class _TaskDetailsState extends State<TaskDetails> {
   int energy=3; int completed=0; int? overrideMinutes;
+  late String? photoPath = widget.task.photoPath;
   bool uploading=false; double uploadProgress=0; String? uploadError;
   Future<void> uploadPhoto() async {
     if (uploading) return;
@@ -139,9 +144,12 @@ class _TaskDetailsState extends State<TaskDetails> {
     if (picked == null) return;
     setState(() {uploading=true; uploadProgress=0; uploadError=null;});
     try {
-      await FlowFirebase.instance.uploadTaskPhoto(widget.task.id, File(picked.path),
+      final path = await FlowFirebase.instance.uploadTaskPhoto(widget.task.id, File(picked.path),
         onProgress: (v) {if(mounted) setState(()=>uploadProgress=v);});
-      if(mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Photo uploaded')));
+      if(mounted) {
+        setState(()=>photoPath=path);
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Photo uploaded')));
+      }
     } catch(e) {if(mounted) setState(()=>uploadError='$e');}
     finally {if(mounted) setState(()=>uploading=false);}
   }
@@ -150,8 +158,8 @@ class _TaskDetailsState extends State<TaskDetails> {
     final chosen=overrideMinutes??advice.minutes;
     return Scaffold(appBar:AppBar(title:Text(widget.task.title)),body:ListView(padding:const EdgeInsets.all(20),children:[
       Text(widget.task.notes), const SizedBox(height:20),
-      if(widget.task.photoPath != null) FutureBuilder<String>(
-        future: FlowFirebase.instance.photoUrl(widget.task.photoPath!),
+      if(photoPath != null) FutureBuilder<String>(
+        future: FlowFirebase.instance.photoUrl(photoPath!),
         builder: (context,snap) => snap.hasData ? Image.network(snap.data!,height:160,fit:BoxFit.contain,
           errorBuilder: (_,__,___)=>const Text('Unable to display photo')) :
           snap.hasError ? const Text('Unable to load photo') : const LinearProgressIndicator()),
@@ -188,7 +196,6 @@ class SessionsPage extends StatelessWidget {const SessionsPage({super.key});
                 decoration:const InputDecoration(labelText:'Minutes (1–480)')),
               actions:[TextButton(onPressed:()=>Navigator.pop(context),child:const Text('Cancel')),
                 FilledButton(onPressed:()=>Navigator.pop(context,int.tryParse(controller.text)),child:const Text('Save'))]));
-            controller.dispose();
             if(result!=null) {
               try {await FlowFirebase.instance.updateSessionMinutes(s.id,result);}
               catch(e) {if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Unable to update session: $e')));}

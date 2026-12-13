@@ -39,7 +39,8 @@ service cloud.firestore {
           && request.resource.data.minutes >= 1 && request.resource.data.minutes <= 480
           && request.resource.data.completed is bool
           && request.resource.data.createdAt is timestamp
-          && exists(/databases/$(database)/documents/users/$(uid)/tasks/$(request.resource.data.taskId))
+          && (request.method == 'update' ||
+            exists(/databases/$(database)/documents/users/$(uid)/tasks/$(request.resource.data.taskId)))
           && (request.method == 'create' ||
             (request.resource.data.createdAt == resource.data.createdAt &&
              request.resource.data.taskId == resource.data.taskId));
