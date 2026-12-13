@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'src/firebase_services.dart';
 import 'src/models.dart';
 import 'src/ai_helper.dart';
@@ -24,11 +25,21 @@ Future<void> main() async {
   runApp(const FlowStateApp());
 }
 
-class FlowStateApp extends StatelessWidget {
+class FlowStateApp extends StatefulWidget {
   const FlowStateApp({super.key});
+  @override State<FlowStateApp> createState() => _FlowStateAppState();
+}
+class _FlowStateAppState extends State<FlowStateApp> {
+  @override void initState() {
+    super.initState();
+    FlowFirebase.instance.config.onConfigUpdated.listen((_) async {
+      await FlowFirebase.instance.config.activate();
+      if (mounted) setState(() {});
+    });
+  }
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'FlowState', theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
+    title: 'FlowState', theme: ThemeData(useMaterial3: true, colorSchemeSeed: FlowFirebase.instance.themeName == 'orange' ? Colors.orange : Colors.indigo),
     home: StreamBuilder<User?>(stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) => snapshot.data == null ? const AuthPage() : const ShellPage()));
 }
@@ -61,7 +72,16 @@ class _AuthPageState extends State<AuthPage> {
 class ShellPage extends StatefulWidget {const ShellPage({super.key}); @override State<ShellPage> createState()=>_ShellPageState();}
 class _ShellPageState extends State<ShellPage> {
   int index = 0;
-  @override void initState() {super.initState(); FlowFirebase.instance.registerPushToken();}
+  @override void initState() {
+    super.initState();
+    FlowFirebase.instance.registerPushToken();
+    FirebaseMessaging.onMessage.listen((message) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message.notification?.body ?? 'New alert')));
+    });
+    FirebaseMessaging.onMessageOpenedApp.listen((_) => openAlerts());
+    FirebaseMessaging.instance.getInitialMessage().then((message) {if (message != null) openAlerts();});
+  }
+  void openAlerts() {if (mounted) setState(() => index = 2);}
   @override Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('FlowState')),
     body: IndexedStack(index: index, children: const [TaskPage(), SessionsPage(), NotificationsPage(), SettingsPage()]),
@@ -174,7 +194,7 @@ class SessionsPage extends StatelessWidget {const SessionsPage({super.key});
               catch(e) {if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Unable to update session: $e')));}
             }
           },icon:const Icon(Icons.edit_outlined)),
-          IconButton(onPressed:()=>FlowFirebase.instance.deleteSession(s.id),icon:const Icon(Icons.delete_outline))]))]);
+          IconButton(onPressed:()=>FlowFirebase.instance.deleteSession(s.id),icon:const Icon(Icons.delete_outline))])))]);
   });}
 class NotificationsPage extends StatelessWidget {const NotificationsPage({super.key});
   @override Widget build(BuildContext context)=>StreamBuilder(stream:FlowFirebase.instance.watchNotifications(),builder:(context,snapshot){
@@ -193,8 +213,11 @@ class _SettingsPageState extends State<SettingsPage> {
       await svc.analytics.logEvent(name:'demo_settings_opened');
       if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Analytics event logged')));
     }),
-    ListTile(title:const Text('Crashlytics demo (debug builds only)'),subtitle:const Text('For a controlled demo; app deliberately crashes.'),
-      onTap:(){assert((){svc.crashlytics.crash();return true;}());}),
+    FutureBuilder<bool>(future: svc.isAdmin(), builder: (context, snap) => snap.data != true
+      ? const SizedBox.shrink() : Column(children: [
+        ListTile(title: const Text('Admin: send announcement'), onTap: svc.postAnnouncement),
+        ListTile(title: const Text('Admin: force test crash'), onTap: svc.crashlytics.crash),
+      ])),
     ListTile(title:const Text('Sign out'),onTap:svc.signOut),
   ]);}
 }

@@ -6,7 +6,6 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:uuid/uuid.dart';
 import 'models.dart';
 
@@ -34,15 +33,11 @@ class FlowFirebase {
     await analytics.logLogin(loginMethod: 'password');
   }
   Future<void> signInWithGoogle() async {
-    final user = await GoogleSignIn().signIn();
-    if (user == null) return;
-    final tokens = await user.authentication;
-    await auth.signInWithCredential(GoogleAuthProvider.credential(
-      accessToken: tokens.accessToken, idToken: tokens.idToken));
+    await auth.signInWithProvider(GoogleAuthProvider());
     await analytics.logLogin(loginMethod: 'google');
   }
   Future<void> resetPassword(String email) => auth.sendPasswordResetEmail(email: email.trim());
-  Future<void> signOut() async { await GoogleSignIn().signOut(); await auth.signOut(); }
+  Future<void> signOut() async { await auth.signOut(); }
 
   Stream<List<FlowTask>> watchTasks() => tasks.orderBy('createdAt', descending: true)
     .snapshots().map((snapshot) => snapshot.docs.map(FlowTask.fromDoc).toList());
@@ -108,6 +103,13 @@ class FlowFirebase {
     await analytics.logEvent(name: 'task_photo_uploaded');
     return ref.fullPath;
   }
+  /// Role lives in users/{uid}.role and is set only in the Firebase console.
+  Future<bool> isAdmin() async =>
+    (await db.collection('users').doc(uid).get()).data()?['role'] == 'admin';
+  Future<void> postAnnouncement() => db.collection('announcements').add({
+    'title': 'FlowState', 'body': 'Time for a focus session!',
+    'createdAt': FieldValue.serverTimestamp()});
+
   Future<String> photoUrl(String path) => storage.ref(path).getDownloadURL();
 
   Future<void> initializeRemoteConfig() async {
@@ -129,6 +131,7 @@ class FlowFirebase {
     final permission = await messaging.requestPermission();
     if (permission.authorizationStatus != AuthorizationStatus.authorized &&
         permission.authorizationStatus != AuthorizationStatus.provisional) return;
+    await messaging.subscribeToTopic('announcements');
     final token = await messaging.getToken();
     if (token != null) await _savePushToken(token);
     FirebaseMessaging.instance.onTokenRefresh.listen(_savePushToken);

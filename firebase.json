@@ -1,6 +1,1 @@
-{
-  "firestore": {"rules": "firestore.rules", "indexes": "firestore.indexes.json"},
-  "storage": {"rules": "storage.rules"},
-  "functions": [{"source": "functions", "codebase": "default"}],
-  "emulators": {"auth": {"port": 9099}, "firestore": {"port": 8080}, "functions": {"port": 5001}, "storage": {"port": 9199}, "ui": {"enabled": true}}
-}
+{"firestore":{"rules":"firestore.rules","indexes":"firestore.indexes.json"},"storage":{"rules":"storage.rules"},"functions":[{"source":"functions","codebase":"default"}],"emulators":{"auth":{"port":9099},"firestore":{"port":8080},"functions":{"port":5001},"storage":{"port":9199},"ui":{"enabled":true}},"flutter":{"platforms":{"android":{"default":{"projectId":"flowstate-61524","appId":"1:593399996962:android:26493eaeaa23b74090e07b","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"flowstate-61524","configurations":{"android":"1:593399996962:android:26493eaeaa23b74090e07b"}}}}}}

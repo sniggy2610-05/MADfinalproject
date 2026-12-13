@@ -45,3 +45,10 @@ exports.onTaskCompleted = onDocumentUpdated('users/{uid}/tasks/{taskId}', async 
 
 // Optional scheduled maintenance demonstrates an extension point, disabled to avoid costs.
 // Deploy only after billing permissions and notification policy are reviewed.
+
+exports.onAnnouncementCreated = onDocumentCreated('announcements/{id}', async (event) => {
+  const a = event.data?.data();
+  if (!a) return;
+  await admin.messaging().send({topic: 'announcements',
+    notification: {title: a.title, body: a.body}, data: {route: 'alerts'}});
+});
