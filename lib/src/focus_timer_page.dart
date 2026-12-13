@@ -44,7 +44,12 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
   }
 
   void _recalculate() {
-    remainingSeconds = displayedSeconds;
+    if (isRunning && startedAt != null) {
+      final elapsed = DateTime.now().difference(startedAt!).inSeconds;
+      remainingSeconds = (remainingSeconds - elapsed).clamp(0, widget.session.minutes * 60);
+      // Rebase the local countdown so elapsed time is not subtracted twice.
+      startedAt = DateTime.now();
+    }
     if (remainingSeconds == 0 && isRunning) _completeAutomatically();
   }
 
@@ -53,7 +58,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
     ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       final value = displayedSeconds;
-      setState(() => remainingSeconds = value);
+      setState(() {});
       if (value <= 0) _completeAutomatically();
     });
   }
