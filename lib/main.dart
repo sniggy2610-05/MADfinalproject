@@ -12,6 +12,7 @@ import 'src/ai_helper.dart';
 
 // Run `flutterfire configure` first to generate lib/firebase_options.dart.
 import 'firebase_options.dart';
+import 'src/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,7 +44,7 @@ class _FlowStateAppState extends State<FlowStateApp> {
   }
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'FlowState', theme: ThemeData(useMaterial3: true, colorSchemeSeed: FlowFirebase.instance.themeName == 'orange' ? Colors.orange : Colors.indigo),
+    title: 'FlowState', theme: AppTheme.fromName(FlowFirebase.instance.themeName), darkTheme: AppTheme.fromName(FlowFirebase.instance.themeName, brightness: Brightness.dark), themeMode: ThemeMode.system,
     home: StreamBuilder<User?>(stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) => snapshot.data == null ? const AuthPage() : const ShellPage()));
 }
