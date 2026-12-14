@@ -1,0 +1,1727 @@
+{
+  "source": "simulated",
+  "description": "Thirty deterministic synthetic Study Sequence Planner evaluation scenarios; no real student data.",
+  "cases": [
+    {
+      "id": "sim-01",
+      "category": "light_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-01-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 45
+        },
+        {
+          "id": "case-01-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 45
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-02",
+      "category": "overloaded_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-02-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-02-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-02-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-02-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-02-task-5",
+          "title": "Simulated task 5",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-02-task-6",
+          "title": "Simulated task 6",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-21T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-02-task-7",
+          "title": "Simulated task 7",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 150
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-03",
+      "category": "back_to_back_deadlines",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-03-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T12:00:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-03-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T12:00:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-03-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-17T12:00:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-03-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T12:00:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-04",
+      "category": "one_huge_task",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-04-task-1",
+          "title": "Large research project",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 420
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-05",
+      "category": "empty_availability",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-05-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-05-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-05-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-05-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-06",
+      "category": "session_conflicts",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-06-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-06-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-06-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-06-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": [
+        {
+          "startAt": "2026-12-14T10:00:00",
+          "endAt": "2026-12-14T11:30:00",
+          "label": "Simulated accepted group session"
+        },
+        {
+          "startAt": "2026-12-16T13:00:00",
+          "endAt": "2026-12-16T14:30:00",
+          "label": "Simulated accepted group session"
+        }
+      ]
+    },
+    {
+      "id": "sim-07",
+      "category": "due_date_ties",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-07-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-07-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-07-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-07-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-08",
+      "category": "light_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-08-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 45
+        },
+        {
+          "id": "case-08-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 45
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-09",
+      "category": "overloaded_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-09-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-09-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-09-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-09-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-09-task-5",
+          "title": "Simulated task 5",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-09-task-6",
+          "title": "Simulated task 6",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-09-task-7",
+          "title": "Simulated task 7",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-21T23:59:00",
+          "estimatedMinutes": 150
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-10",
+      "category": "back_to_back_deadlines",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-10-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T12:00:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-10-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T12:00:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-10-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-17T12:00:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-10-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T12:00:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-11",
+      "category": "one_huge_task",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-11-task-1",
+          "title": "Large research project",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 420
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-12",
+      "category": "empty_availability",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-12-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-12-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-12-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-12-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-21T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-13",
+      "category": "session_conflicts",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-13-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-13-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-13-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-13-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": [
+        {
+          "startAt": "2026-12-14T10:00:00",
+          "endAt": "2026-12-14T11:30:00",
+          "label": "Simulated accepted group session"
+        },
+        {
+          "startAt": "2026-12-16T13:00:00",
+          "endAt": "2026-12-16T14:30:00",
+          "label": "Simulated accepted group session"
+        }
+      ]
+    },
+    {
+      "id": "sim-14",
+      "category": "due_date_ties",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-14-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-14-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-14-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-14-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-15",
+      "category": "light_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-15-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 45
+        },
+        {
+          "id": "case-15-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 45
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-16",
+      "category": "overloaded_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-16-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-16-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-16-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-16-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-21T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-16-task-5",
+          "title": "Simulated task 5",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-16-task-6",
+          "title": "Simulated task 6",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-16-task-7",
+          "title": "Simulated task 7",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 150
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-17",
+      "category": "back_to_back_deadlines",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-17-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T12:00:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-17-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T12:00:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-17-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-17T12:00:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-17-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T12:00:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-18",
+      "category": "one_huge_task",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-18-task-1",
+          "title": "Large research project",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 420
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-19",
+      "category": "empty_availability",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-19-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-19-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-19-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-19-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-20",
+      "category": "session_conflicts",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-20-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-20-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-20-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-20-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-21T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": [
+        {
+          "startAt": "2026-12-14T10:00:00",
+          "endAt": "2026-12-14T11:30:00",
+          "label": "Simulated accepted group session"
+        },
+        {
+          "startAt": "2026-12-16T13:00:00",
+          "endAt": "2026-12-16T14:30:00",
+          "label": "Simulated accepted group session"
+        }
+      ]
+    },
+    {
+      "id": "sim-21",
+      "category": "due_date_ties",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-21-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-21-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-21-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-21-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-22",
+      "category": "light_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-22-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 45
+        },
+        {
+          "id": "case-22-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 45
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-23",
+      "category": "overloaded_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-23-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-23-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-23-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-23-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-23-task-5",
+          "title": "Simulated task 5",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-21T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-23-task-6",
+          "title": "Simulated task 6",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-23-task-7",
+          "title": "Simulated task 7",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 150
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-24",
+      "category": "back_to_back_deadlines",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-24-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T12:00:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-24-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T12:00:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-24-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-17T12:00:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-24-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T12:00:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-25",
+      "category": "one_huge_task",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-25-task-1",
+          "title": "Large research project",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 420
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-26",
+      "category": "empty_availability",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-26-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-26-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-26-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-26-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-27",
+      "category": "session_conflicts",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-27-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-27-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-27-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-27-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": [
+        {
+          "startAt": "2026-12-14T10:00:00",
+          "endAt": "2026-12-14T11:30:00",
+          "label": "Simulated accepted group session"
+        },
+        {
+          "startAt": "2026-12-16T13:00:00",
+          "endAt": "2026-12-16T14:30:00",
+          "label": "Simulated accepted group session"
+        }
+      ]
+    },
+    {
+      "id": "sim-28",
+      "category": "due_date_ties",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-28-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        },
+        {
+          "id": "case-28-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 120
+        },
+        {
+          "id": "case-28-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-28-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 90
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 3,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-29",
+      "category": "light_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-29-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 45
+        },
+        {
+          "id": "case-29-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 45
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    },
+    {
+      "id": "sim-30",
+      "category": "overloaded_week",
+      "source": "simulated",
+      "horizonStart": "2026-12-14T00:00:00",
+      "tasks": [
+        {
+          "id": "case-30-task-1",
+          "title": "Simulated task 1",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-16T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-30-task-2",
+          "title": "Simulated task 2",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-17T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-30-task-3",
+          "title": "Simulated task 3",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-18T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-30-task-4",
+          "title": "Simulated task 4",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-19T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-30-task-5",
+          "title": "Simulated task 5",
+          "courseId": "CSC4360",
+          "dueAt": "2026-12-20T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-30-task-6",
+          "title": "Simulated task 6",
+          "courseId": "ENGL1102",
+          "dueAt": "2026-12-21T23:59:00",
+          "estimatedMinutes": 150
+        },
+        {
+          "id": "case-30-task-7",
+          "title": "Simulated task 7",
+          "courseId": "MATH2212",
+          "dueAt": "2026-12-15T23:59:00",
+          "estimatedMinutes": 150
+        }
+      ],
+      "availability": [
+        {
+          "weekday": 1,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 2,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 3,
+          "startMinute": 540,
+          "endMinute": 720
+        },
+        {
+          "weekday": 4,
+          "startMinute": 780,
+          "endMinute": 960
+        },
+        {
+          "weekday": 5,
+          "startMinute": 540,
+          "endMinute": 720
+        }
+      ],
+      "fixedBlocks": []
+    }
+  ]
+}

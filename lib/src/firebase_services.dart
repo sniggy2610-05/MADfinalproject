@@ -72,12 +72,39 @@ class FlowFirebase {
   Future<String> addSession(String taskId, int minutes) async {
     if (minutes < 1 || minutes > 480) throw ArgumentError('minutes out of bounds');
     final ref = await sessions.add({'taskId': taskId, 'minutes': minutes,
-      'completed': false, 'createdAt': FieldValue.serverTimestamp()});
+      'completed': false, 'remainingSeconds': minutes * 60, 'isRunning': false,
+      'startedAt': null, 'updatedAt': FieldValue.serverTimestamp(),
+      'createdAt': FieldValue.serverTimestamp()});
     await analytics.logEvent(name: 'focus_started', parameters: {'minutes': minutes});
     return ref.id;
   }
+  Future<void> startFocusSession(String sessionId, int remainingSeconds) async {
+    if (remainingSeconds < 1) throw ArgumentError('There is no time remaining.');
+    await sessions.doc(sessionId).update({
+      'isRunning': true,
+      'remainingSeconds': remainingSeconds,
+      'startedAt': Timestamp.now(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  Future<void> pauseFocusSession(String sessionId, int remainingSeconds) async {
+    await sessions.doc(sessionId).update({
+      'isRunning': false,
+      'remainingSeconds': remainingSeconds.clamp(0, 480 * 60),
+      'startedAt': null,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
   Future<void> finishSession(String sessionId) async {
-    await sessions.doc(sessionId).update({'completed': true});
+    await sessions.doc(sessionId).update({
+      'completed': true,
+      'isRunning': false,
+      'remainingSeconds': 0,
+      'startedAt': null,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
     await analytics.logEvent(name: 'focus_completed');
   }
   Future<void> deleteSession(String id) => sessions.doc(id).delete();

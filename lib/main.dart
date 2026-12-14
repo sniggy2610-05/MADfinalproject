@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:async';
 import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -9,9 +10,12 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'src/firebase_services.dart';
 import 'src/models.dart';
 import 'src/ai_helper.dart';
+import 'src/focus_timer_page.dart';
 
 // Run `flutterfire configure` first to generate lib/firebase_options.dart.
 import 'firebase_options.dart';
+import 'src/theme/app_theme.dart';
+import 'src/rooms_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,7 +47,7 @@ class _FlowStateAppState extends State<FlowStateApp> {
   }
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'FlowState', theme: ThemeData(useMaterial3: true, colorSchemeSeed: FlowFirebase.instance.themeName == 'orange' ? Colors.orange : Colors.indigo),
+    title: 'FlowState', theme: AppTheme.fromName(FlowFirebase.instance.themeName), darkTheme: AppTheme.fromName(FlowFirebase.instance.themeName, brightness: Brightness.dark), themeMode: ThemeMode.system,
     home: StreamBuilder<User?>(stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) => snapshot.data == null ? const AuthPage() : const ShellPage()));
 }
@@ -88,13 +92,12 @@ class _ShellPageState extends State<ShellPage> {
   void openAlerts() {if (mounted) setState(() => index = 2);}
   @override Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('FlowState')),
-    body: IndexedStack(index: index, children: const [TaskPage(), SessionsPage(), NotificationsPage(), SettingsPage()]),
+    body: IndexedStack(index: index, children: const [TaskPage(), SessionsPage(), NotificationsPage(), SettingsPage(), RoomsPage()]),
     bottomNavigationBar: NavigationBar(selectedIndex:index,onDestinationSelected:(i)=>setState(()=>index=i), destinations: const [
       NavigationDestination(icon: Icon(Icons.checklist),label:'Tasks'),
       NavigationDestination(icon: Icon(Icons.timer),label:'Focus'),
       NavigationDestination(icon: Icon(Icons.notifications),label:'Alerts'),
-      NavigationDestination(icon: Icon(Icons.settings),label:'Settings'),
-    ]));
+      NavigationDestination(icon: Icon(Icons.settings),label:'Settings'), NavigationDestination(icon: Icon(Icons.meeting_room), label: 'Rooms')]));
 }
 class TaskPage extends StatelessWidget {
   const TaskPage({super.key});
@@ -174,35 +177,152 @@ class _TaskDetailsState extends State<TaskDetails> {
       Text('Override length: $chosen min'),Slider(min:5,max:120,divisions:23,value:chosen.clamp(5,120).toDouble(),onChanged:(v)=>setState(()=>overrideMinutes=v.round())),
       FilledButton(onPressed:FlowFirebase.instance.featureEnabled?()async{
         final id=await FlowFirebase.instance.addSession(widget.task.id,chosen);
-        if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Session $id created. Mark it completed under Focus.')));
+        if(context.mounted) {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => FocusTimerPage(
+            session: FocusSession(id:id, taskId:widget.task.id, minutes:chosen,
+              completed:false, remainingSeconds:chosen*60))));
+        }
       }:null,child:const Text('Start focus session')),
       TextButton(onPressed:()async{await FlowFirebase.instance.deleteTask(widget.task.id);if(context.mounted)Navigator.pop(context);},child:const Text('Delete task')),
     ]));
   }
 }
-class SessionsPage extends StatelessWidget {const SessionsPage({super.key});
-  @override Widget build(BuildContext context)=>StreamBuilder<List<FocusSession>>(stream:FlowFirebase.instance.watchSessions(),builder:(context,snapshot){
-    final data=snapshot.data??[];final done=data.where((s)=>s.completed).toList();final total=done.fold<int>(0,(sum,s)=>sum+s.minutes);
-    return ListView(children:[ListTile(title:Text('Completed focus: $total min'),subtitle:Text('${done.length} finished sessions')),
-      if(snapshot.hasError)Text('${snapshot.error}'),if(!snapshot.hasData)const LinearProgressIndicator(),
-      ...data.map((s)=>ListTile(title:Text('${s.minutes} min'),subtitle:Text('Task ${s.taskId}'),
-        leading:Icon(s.completed?Icons.check_circle:Icons.timelapse),
-        trailing:Wrap(children:[if(!s.completed)TextButton(onPressed:()=>FlowFirebase.instance.finishSession(s.id),child:const Text('Complete')),
-          IconButton(tooltip:'Edit duration',onPressed:() async {
-            final controller=TextEditingController(text:'${s.minutes}');
-            final result=await showDialog<int>(context:context,builder:(context)=>AlertDialog(
-              title:const Text('Edit focus duration'),
-              content:TextField(controller:controller,keyboardType:TextInputType.number,
-                decoration:const InputDecoration(labelText:'Minutes (1–480)')),
-              actions:[TextButton(onPressed:()=>Navigator.pop(context),child:const Text('Cancel')),
-                FilledButton(onPressed:()=>Navigator.pop(context,int.tryParse(controller.text)),child:const Text('Save'))]));
-            if(result!=null) {
-              try {await FlowFirebase.instance.updateSessionMinutes(s.id,result);}
-              catch(e) {if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Unable to update session: $e')));}
-            }
-          },icon:const Icon(Icons.edit_outlined)),
-          IconButton(onPressed:()=>FlowFirebase.instance.deleteSession(s.id),icon:const Icon(Icons.delete_outline))])))]);
-  });}
+class SessionsPage extends StatelessWidget {
+  const SessionsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<List<FocusSession>>(
+      stream: FlowFirebase.instance.watchSessions(),
+      builder: (context, snapshot) {
+        final data = snapshot.data ?? [];
+        final done = data.where((session) => session.completed).toList();
+        final total = done.fold<int>(0, (sum, session) => sum + session.minutes);
+
+        return ListView(
+          children: [
+            ListTile(
+              title: Text('Completed focus: $total min'),
+              subtitle: Text('${done.length} finished sessions'),
+            ),
+            if (snapshot.hasError) Text('${snapshot.error}'),
+            if (!snapshot.hasData) const LinearProgressIndicator(),
+            ...data.map((session) {
+              return ListTile(
+                title: Text('${session.minutes} min'),
+                subtitle: Text(session.completed
+                    ? 'Completed'
+                    : 'Task ${session.taskId}'),
+                leading: Icon(
+                  session.completed
+                      ? Icons.check_circle
+                      : session.isRunning
+                          ? Icons.timer
+                          : Icons.timelapse,
+                ),
+                trailing: Wrap(
+                  spacing: 4,
+                  children: [
+                    if (!session.completed)
+                      TextButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => FocusTimerPage(session: session),
+                          ),
+                        ),
+                        child: Text(session.isRunning ? 'Resume' : 'Start'),
+                      ),
+                    if (!session.completed)
+                      TextButton(
+                        onPressed: () async {
+                          try {
+                            await FlowFirebase.instance.finishSession(session.id);
+                          } catch (e) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Could not complete session: $e')),
+                              );
+                            }
+                          }
+                        },
+                        child: const Text('Complete'),
+                      ),
+                    IconButton(
+                      tooltip: 'Edit duration',
+                      onPressed: () async {
+                        final controller = TextEditingController(
+                          text: '${session.minutes}',
+                        );
+                        final result = await showDialog<int>(
+                          context: context,
+                          builder: (dialogContext) => AlertDialog(
+                            title: const Text('Edit focus duration'),
+                            content: TextField(
+                              controller: controller,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(
+                                labelText: 'Minutes (1–480)',
+                              ),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(dialogContext),
+                                child: const Text('Cancel'),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.pop(
+                                  dialogContext,
+                                  int.tryParse(controller.text),
+                                ),
+                                child: const Text('Save'),
+                              ),
+                            ],
+                          ),
+                        );
+                        controller.dispose();
+                        if (result != null) {
+                          try {
+                            await FlowFirebase.instance.updateSessionMinutes(
+                              session.id,
+                              result,
+                            );
+                          } catch (e) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Unable to update session: $e')),
+                              );
+                            }
+                          }
+                        }
+                      },
+                      icon: const Icon(Icons.edit_outlined),
+                    ),
+                    IconButton(
+                      tooltip: 'Delete session',
+                      onPressed: () async {
+                        try {
+                          await FlowFirebase.instance.deleteSession(session.id);
+                        } catch (e) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Unable to delete session: $e')),
+                            );
+                          }
+                        }
+                      },
+                      icon: const Icon(Icons.delete_outline),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ],
+        );
+      },
+    );
+  }
+}
 class NotificationsPage extends StatelessWidget {const NotificationsPage({super.key});
   @override Widget build(BuildContext context)=>StreamBuilder(stream:FlowFirebase.instance.watchNotifications(),builder:(context,snapshot){
     final docs=snapshot.data?.docs??[];return ListView(children:[if(snapshot.hasError)Text('${snapshot.error}'),
