@@ -1,78 +1,672 @@
-# FlowState — Firebase integration (Lakshmi Mokshagna Annam)
+# FlowState — Student Productivity & Study Planning App
 
-## Status
-**Implementation starter; NOT deployed or verified against a live Firebase project.** The supplied repository was empty as viewed Dec 12, 2026. This bundle is intentionally standalone and should be added on a new branch after coordination with teammates. No credentials or Firebase project IDs are included. Flutter SDK is not installed in the author's environment, so `flutter analyze` and runtime tests could not be executed.
+FlowState is a Flutter-based student productivity application designed to help students organize academic tasks, manage individual focus sessions, discover study spaces, and make more intentional decisions about their study time.
 
-## Requirements mapped
+The project combines a Flutter interface, Firebase-backed application services, explainable focus recommendations, and a deterministic study-sequence planning engine.
 
-| Screenshot item | Implementation | Live evidence still needed |
-|---|---|---|
-| 1 Authentication | Email/password sign in, create, reset + Google Sign-in | Enable providers, Android SHA signatures, iOS client setup, demonstrate role rules |
-| 2 Firestore | Per-user tasks and focus sessions; real-time streams; CRUD; composite indexes/rules | Deploy rules/indexes, prove live updates and denied cross-user access |
-| 3 Storage | Image picker upload UI, progress indicator, image preview and private Storage rules | Demo upload/download on a configured Firebase project |
-| 4 Cloud Messaging | Permission, device token storage, completion push, in-app notifications | Configure platform credentials, foreground presentation/deep links, device test |
-| 5 Cloud Functions | Two Firestore-triggered functions: task created and completed | Deploy functions, inspect logs; requires billing for deployment in many projects |
-| 6 Remote Config | focus_enabled, focus_theme, focus_length; fetch and live refresh | Publish two variants in console, demonstrate toggle |
-| 7 Analytics | Sign-in, task, focus and demo custom events | Show DebugView + actual funnel in console |
-| 8 Crashlytics | Global Flutter error hook and deliberate debug-only crash action | Configure native apps, force debug crash and verify symbolicated console record |
-| 9 App Check (stretch) | Not implemented | Optional; set up attestation for Android/iOS/web |
-| 10 Featured AI | Local explainable focus suggestion with baseline and overrides | Gather real evaluation cases, demo counterexample and usability |
+> **Project status:** This README distinguishes implemented code from features that remain partially integrated, require Firebase deployment, or are planned future work. Code being present does not by itself mean a feature has been deployed or verified in a production environment.
 
-**Important:** This is not 10/10 finished. The starter covers most app code paths, but the items above require configuration, platform setup, integration, and live demonstrations. Do not mark services complete based on this bundle alone.
+---
 
-## Required setup
+## Table of Contents
 
-1. Get approval from the instructor to use Firestore/Storage. The proposal PDF explicitly prohibits cloud-based app storage and instead requires SQLite/SharedPreferences. The Firebase checklist contradicts that. If the rule still applies, use SQLite for authoritative task/session storage and Firestore only for instructor-approved demonstration data.
-2. Install Flutter stable, Dart, Node.js 22, Firebase CLI and FlutterFire CLI.
-3. Create a Firebase project. Choose **Android and/or iOS** as target; Flutter's `Crashlytics` and mobile FCM require native platform configuration. Download any Google services files through the console; never commit private admin keys.
-4. Initialize this app as a Flutter project (or place its `lib`, `pubspec.yaml` and Firebase files into the team's existing Flutter app). From the package root run `flutter create . --platforms android,ios`, `flutter pub get`, `dart pub global activate flutterfire_cli`, `flutterfire configure` to generate `lib/firebase_options.dart`.
-5. In Firebase Authentication > Sign-in method enable Email/Password and Google. For Google login, add Android debug/release SHA-1 and SHA-256 fingerprints and properly configure iOS URL schemes and bundle IDs.
-6. In Firebase console create Firestore database, default Storage bucket, and register platform apps. Choose safe test rules, then deploy the rules provided here: `firebase login`, `firebase use --add`, `firebase deploy --only firestore,storage`.
-7. Cloud Functions: `cd functions && npm install && npm run lint && cd .. && firebase deploy --only functions`. Verify that the Firebase project is on a plan that permits required services and install permissions are available.
-8. In Remote Config create `focus_enabled` (boolean), `focus_theme` (string), `focus_length` (number). Publish a change and tap **Fetch updated settings** in the demo app.
-9. Turn on Analytics and Crashlytics for your Firebase platform apps; wire up platform dSYM / ProGuard mapping where appropriate. Use DebugView for custom events. Wait until a deliberate debug crash appears in the console and show the crash report with symbols. **Never crash an end-user production build to demo.**
-10. Test FCM on a real device and configure Android 13+ notification runtime permission, APNs for iOS, and foreground/background click handling. An in-app notification is written by Cloud Functions but mobile push must be verified separately.
-11. Integrate the Storage upload UI is provided in task details. Verify JPEG/PNG/WebP selection and permission behavior on the intended device. Image Picker platform permission and native app setup may be required.
-12. Review the team’s existing app, add navigation/deep links, offline/local data requirements, and perform `flutter analyze`, `flutter test`, `flutter run` on both platforms before merge.
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [AI and Intelligent Planning](#ai-and-intelligent-planning)
+- [Technology Stack](#technology-stack)
+- [Application Architecture](#application-architecture)
+- [Firebase Integration](#firebase-integration)
+- [Data and Security](#data-and-security)
+- [Testing and Evaluation](#testing-and-evaluation)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Current Limitations and Future Work](#current-limitations-and-future-work)
+- [Team Contributions](#team-contributions)
 
-## Architecture and privacy
+---
 
-- Firestore hierarchy: `/users/{uid}/tasks/{taskId}`, `/sessions/{sessionId}`, `/devices/{deviceId}`, `/notifications/{notificationId}`.
-- Storage: `/users/{uid}/task_photos/{uuid}.jpg`; files restricted to the owner, mime types and 5 MB.
-- Triggered Cloud Functions use Admin SDK to create in-app alerts and send push notifications. Client writes to notification collection are rejected.
-- Client-side rule helper provides explainability; does not claim use of a trained model or generative model.
-- Firestore's SDK offline cache may work on mobile, but **it does not meet** a strict SQLite/SharedPreferences-only requirement or replace comprehensive restart/offline acceptance testing.
-- Do not commit `serviceAccountKey.json`, `.env`, credentials, APNs keys or Firebase admin credentials. Firebase client configuration IDs in `firebase_options.dart` are public identifiers, but still review project policy before committing.
+## Project Overview
 
-## Evaluation plan for Featured AI Logic
+Students often manage assignments, deadlines, study sessions, and campus study spaces across multiple applications. FlowState aims to bring several of these activities into one place.
 
-Inputs: task time estimate (minutes; 1–480), energy (1–5), number of completed tasks (integer >= 0). Baseline: suggest 25 minutes to everybody. Rules: low energy -> 15, medium -> 25, high -> 40; reduce by five minutes after four completed tasks; cap by estimated task time. Explanations are shown and the user can override via slider. Method label: **Local rules v1**, not trained AI.
+The application focuses on four areas:
 
-Five test types: low-energy user, mid-energy baseline, high-energy user, very short task, fatigue after many completed tasks. Counterexample: a low-energy student with an urgent hard deadline may want a longer session; override must allow it. Alternative considered: ML prediction from session history; rejected because cold-start data is insufficient and privacy/complexity are disproportionate for a course demo. Evaluate suggestion relevance with five scripted cases and a small usability sample; record chosen overrides and reasons. Compare against constant 25-minute baseline by usefulness ratings, not unsupported claims of objective AI accuracy.
+1. **Task management** — create, update, organize, and complete academic tasks.
+2. **Focus management** — create timed individual study sessions and track progress.
+3. **Study-space awareness** — view room information, capacity, reported occupancy, and occupancy freshness.
+4. **Intelligent study support** — receive explainable focus-duration suggestions and generate study sequences using a deterministic scheduling engine.
 
-## Acceptance checklist for team demo
+---
 
-- [ ] Reproduce email registration, Google OAuth login, password-reset email and per-user security rule denial
-- [ ] Add/edit/delete tasks and sessions, show live Firestore console updates, confirm compound query index
-- [ ] Upload a photo with visible percentage and retrieve on another launch; reject disallowed media
-- [ ] Complete a task; verify **both** onTaskCompleted function logs and actual device push
-- [ ] Create a task; verify onTaskCreated function logs and in-app notification
-- [ ] Publish Remote Config change then refresh without rebuilding app
-- [ ] Send Analytics custom events; show configured funnel in Analytics console
-- [ ] Force a **debug** test crash; verify captured and symbolicated Crashlytics event
-- [ ] Explain rule-based AI recommendation, compare with baseline, demonstrate override and counterexample
-- [ ] Test signed-out, offline, restart, empty state, validation errors, and user-data separation
+## Features
 
-## GitHub integration
+### 1. Authentication
 
-Do not force-push or overwrite teammates' work. Create a feature branch `feature/lakshmi-firebase-integration`, copy only relevant files, run checks, open a pull request against `main`, obtain team review, and merge. This package has NOT been pushed to GitHub.
+FlowState integrates Firebase Authentication for account access.
 
-## Changes in locally reviewed revision
+The project includes authentication workflows for account access, including email/password authentication. Google sign-in integration is also part of the Firebase setup. The exact providers available at runtime depend on Firebase Console configuration and platform-specific setup.
 
-- Added an image picker, storage upload progress and photo preview to task details.
-- Added validation for supported image format and maximum 5 MB size before upload.
-- Restricted in-app notifications so users can only toggle their own `read` flag.
-- Restricted client writes to the unused parent user document; added immutable creation timestamps and per-user task references in rules.
-- Limited FCM sends to batches of 500 and cleaned up invalid tokens.
-- Added session-update API for edit operations. A complete edit-screen UI and device push/navigation tests are still needed.
-- Repository access was checked with `Moksha2609`: read allowed, push denied. Owner must grant write access before commits or PR creation.
+### 2. Task Management
+
+The Tasks section allows students to manage academic responsibilities.
+
+Implemented task workflows include:
+
+- Create tasks.
+- View task details.
+- Edit task information.
+- Mark tasks as completed.
+- Delete tasks.
+- Store task information in the user's Firestore data.
+- Associate task records with the authenticated user.
+
+Task records are organized under individual user accounts.
+
+### 3. Focus Sessions and Persistent Countdown Timer
+
+The Focus section supports individual study sessions.
+
+Implemented functionality includes:
+
+- Create and manage focus sessions.
+- Start a countdown.
+- Pause and resume the countdown.
+- Persist remaining time and timer state.
+- Reconstruct elapsed time using saved timestamps.
+- Leave and reopen the timer without relying only on an in-memory countdown.
+- Complete a session.
+- Edit or delete focus sessions.
+- View completed sessions.
+
+The timer state is stored through the Firebase service layer so it can be restored after navigating away or reopening the session.
+
+**Scope clarification:** The current timer is an individual focus timer. A synchronized multi-user shared timer is not implemented.
+
+### 4. Study Room Discovery and Occupancy Reporting
+
+The Rooms section displays study-room information stored in Cloud Firestore.
+
+Room information includes:
+
+- Room name.
+- Building or location.
+- Maximum capacity.
+- Reported occupancy.
+- Last occupancy update.
+- Availability status.
+
+The room-status logic distinguishes four states:
+
+| Status | Meaning |
+|---|---|
+| Live | A recent occupancy report is available. |
+| Stale | The last occupancy report is older than the freshness threshold. |
+| Unknown | No occupancy report is available. |
+| Unavailable | The room is marked unavailable. |
+
+The Rooms page supports:
+
+- Viewing room records.
+- Reporting updated occupancy.
+- Validating reported occupancy against room capacity.
+- Updating the report timestamp.
+- Displaying the current room status.
+- Adding demonstration room records when the collection is empty.
+
+The repository includes sample room data for demonstrating live, stale, unknown, and unavailable states.
+
+**Scope clarification:** Room discovery and occupancy reporting are implemented, but this does not provide verified real-time physical occupancy sensors. Occupancy values are user-reported data.
+
+### 5. Alerts and Notifications
+
+The application includes an Alerts section and Firebase notification integration.
+
+The repository contains:
+
+- In-app notification records.
+- Notification streams.
+- Read/unread state handling.
+- Device messaging-token registration.
+- A Cloud Function triggered when a task is created.
+- A Cloud Function triggered when a task is completed.
+- An announcement-triggered notification function.
+
+Push-notification delivery requires valid platform credentials, deployed Cloud Functions, and device-level testing. An in-app notification record and a successfully delivered device push are separate outcomes.
+
+### 6. Task Image Storage
+
+The Firebase Storage integration supports task-photo uploads.
+
+The Storage rules restrict access to the authenticated owner and validate supported image types and file size.
+
+The current rules allow JPEG, PNG, and WebP images up to 5 MB under the user's task-photo storage path.
+
+Actual upload and retrieval behavior should be verified against the configured Firebase project and target device.
+
+### 7. Settings and Firebase Configuration
+
+The application includes a Settings area and code paths for Firebase configuration services.
+
+The repository includes integration points for:
+
+- Remote Config.
+- Analytics.
+- Crashlytics.
+
+Remote Config parameters represented in the project include:
+
+| Parameter | Intended purpose |
+|---|---|
+| focus_enabled | Controls availability of the focus feature. |
+| focus_theme | Selects the application theme. |
+| focus_length | Provides a configurable focus-length value. |
+
+These services require the corresponding Firebase Console configuration and platform setup. Their presence in the code should not be interpreted as proof that every live console workflow has been verified.
+
+---
+
+## AI and Intelligent Planning
+
+FlowState contains two separate intelligent components:
+
+1. A personalized focus-duration recommendation helper.
+2. A seven-day study-sequence planning engine.
+
+Both use deterministic, explainable logic implemented locally in Dart. They should not be described as trained machine-learning models or generative AI systems.
+
+### 1. Personalized Focus Recommendation
+
+The focus recommendation helper suggests a study-session duration based on:
+
+- Estimated task duration.
+- Student-reported energy level.
+- Number of tasks completed that day.
+
+The recommendation is calculated locally. These inputs do not need to be sent to an external AI API.
+
+#### Recommendation rules
+
+| Condition | Suggested duration |
+|---|---:|
+| Low energy (levels 1–2) | 15 minutes |
+| Medium energy (level 3) | 25 minutes |
+| High energy (levels 4–5) | 40 minutes |
+| Four or more completed tasks | Reduce the suggestion by 5 minutes |
+| Task estimate shorter than the suggestion | Cap the suggestion at the task estimate |
+
+The method is labeled **Local rules v1**. The suggestion is advisory and can be overridden by the user.
+
+#### Baseline and evaluation
+
+The baseline always recommends a 25-minute focus block.
+
+The repository contains a reproducible test with 140 synthetic scenarios, generated from:
+
+- 7 task-duration values.
+- 5 energy levels.
+- 4 completed-task counts.
+
+The test compares the helper and baseline using:
+
+- Task-duration overshoot.
+- Low-energy overload.
+- Mean suggested duration.
+- Number of scenarios where the helper returns the same duration as the baseline.
+
+The test encodes these expected comparison results:
+
+| Metric | Fixed 25-minute baseline | Focus helper |
+|---|---:|---:|
+| Task-duration overshoots | 40 / 140 | 0 / 140 |
+| Low-energy overloads | 56 / 56 | 0 / 56 |
+| Mean suggested duration | 25 minutes | Calculated by the test |
+| Same recommendation as baseline | — | 10 / 140 |
+
+These are test expectations in the repository. Run the test suite to confirm the results in the current development environment before reporting them as a completed test run.
+
+**Failure case:** A student with low reported energy may still have an urgent or difficult task that requires a longer focus block. The recommendation is therefore not a substitute for student judgment. The user can override it.
+
+### 2. Seven-Day Study Sequence Planner
+
+The project also includes a separate deterministic study-planning engine in **lib/src/study_planner.dart**.
+
+The planner accepts:
+
+- Academic tasks.
+- Task deadlines.
+- Estimated task durations.
+- Weekly availability windows.
+- Fixed study blocks or accepted sessions.
+
+#### Scheduling approach
+
+The engine includes:
+
+1. Deadline-aware task prioritization.
+2. Greedy placement of study blocks.
+3. Workload penalties.
+4. A local-search rebalancing pass.
+5. A deadline-first earliest-slot baseline for comparison.
+
+Generated study blocks are limited to 90 minutes. The planner tracks scheduling outcomes and exposes metrics for comparison.
+
+#### Planner metrics
+
+The implementation includes:
+
+- On-time completion rate.
+- Scheduling conflict count.
+- Workload balance.
+- Total scheduled minutes.
+- Unscheduled tasks.
+- Input feasibility.
+
+The planner respects the supplied availability windows and fixed blocks. If required availability information is missing, it returns an infeasible result and leaves work unscheduled rather than inventing a schedule.
+
+#### Synthetic scenarios
+
+The repository contains 30 deterministic synthetic planner scenarios in **test/data/study_planner_cases.json**.
+
+The data is simulated and does not contain real student records. The scenarios are intended to cover different workload and availability conditions, including lighter and overloaded weeks, deadline constraints, and missing availability.
+
+**Implementation status:** The planner engine, deadline-first baseline, metrics, synthetic scenario data, and selected unit tests are present. A complete integrated Study Plan interface, end-to-end Firestore persistence for generated plans, and an aggregate benchmark executing all 30 scenarios remain future integration and evaluation work.
+
+---
+
+## Technology Stack
+
+### Frontend
+
+- Flutter
+- Dart
+- Material Design
+- Android Studio
+
+### Backend and Cloud Services
+
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Firebase Cloud Messaging
+- Firebase Cloud Functions
+- Firebase Remote Config
+- Firebase Analytics
+- Firebase Crashlytics
+
+### Development and Testing
+
+- Git and GitHub
+- Flutter Test
+- Dart
+- Node.js 22
+- Firebase CLI
+- FlutterFire CLI
+
+---
+
+## Application Architecture
+
+FlowState uses a Flutter frontend with a shared Firebase service layer and separate Dart modules for its recommendation, scheduling, and room-status logic.
+
+### Frontend
+
+The Flutter application contains the user-facing workflows for:
+
+- Authentication.
+- Task management.
+- Focus-session management.
+- Countdown timer interaction.
+- Room discovery and occupancy reporting.
+- Alerts.
+- Settings.
+
+### Service layer
+
+**lib/src/firebase_services.dart** centralizes Firebase operations used by the application, including authentication, task and session data, room data, notifications, and configuration-related operations.
+
+### Intelligent logic
+
+| File | Responsibility |
+|---|---|
+| lib/src/ai_helper.dart | Explainable focus-duration recommendations |
+| lib/src/study_planner.dart | Seven-day study-sequence scheduling |
+| lib/src/room_status.dart | Room occupancy-status classification |
+
+### Cloud Functions
+
+The Firebase Functions code contains Firestore-triggered workflows:
+
+- onTaskCreated
+- onTaskCompleted
+- onAnnouncementCreated
+
+These functions create in-app notifications and, where configured, send push notifications.
+
+---
+
+## Firebase Integration
+
+Firebase provides the application's authentication, cloud data, storage, notification, and configuration infrastructure.
+
+| Firebase service | Application use |
+|---|---|
+| Authentication | User account access |
+| Cloud Firestore | Tasks, focus sessions, rooms, notifications, and device records |
+| Cloud Storage | Task image storage |
+| Cloud Messaging | Device tokens and push-notification integration |
+| Cloud Functions | Task and announcement notification triggers |
+| Remote Config | Configurable application values |
+| Analytics | Application event integration |
+| Crashlytics | Crash-reporting integration |
+
+### Firestore data organization
+
+The intended data organization includes:
+
+~~~
+users/
+  {uid}/
+    tasks/
+      {taskId}
+    sessions/
+      {sessionId}
+    devices/
+      {deviceId}
+    notifications/
+      {notificationId}
+
+rooms/
+  {roomId}
+
+announcements/
+  {announcementId}
+~~~
+
+Tasks, focus sessions, device records, and notifications are organized under the relevant user. Rooms are stored in a shared collection for signed-in users.
+
+### Cloud Functions workflows
+
+**Task creation**
+
+1. A user creates a task.
+2. The task is saved in Firestore.
+3. onTaskCreated detects the new document.
+4. The function creates an in-app notification record.
+
+**Task completion**
+
+1. A user marks a task as completed.
+2. Firestore records the update.
+3. onTaskCompleted detects the transition to completed.
+4. The function creates an in-app notification.
+5. Registered device tokens are used for push delivery when the messaging configuration is available.
+
+**Announcement creation**
+
+1. An announcement document is created.
+2. onAnnouncementCreated detects the document.
+3. The function sends a notification to the announcements topic.
+
+Deployment, platform credentials, and live delivery must be verified separately.
+
+---
+
+## Data and Security
+
+The repository includes Firestore and Storage security rules intended to protect user data.
+
+Security measures represented in the rules include:
+
+- Authentication-required access to protected data.
+- Per-user access to task and session records.
+- Owner-restricted task-photo storage.
+- File-size and content-type validation for uploads.
+- Validation of task and session fields.
+- Occupancy validation against room capacity.
+- Restrictions on client-created notification records.
+- Read-status updates restricted to the notification owner.
+- Administrative checks for announcement creation.
+
+Focus recommendations are computed locally. The synthetic planner scenarios do not contain real student data.
+
+**Important:** Review and deploy the rules to the intended Firebase project, then test both allowed and denied access. Code in the repository alone does not establish that the live Firebase project is configured securely.
+
+Never commit service-account private keys, admin credentials, APNs keys, or other secrets.
+
+---
+
+## Testing and Evaluation
+
+The repository includes automated tests for independent application components.
+
+### Focus recommendation tests
+
+- **test/focus_advice_test.dart**
+  - Energy-level recommendations.
+  - Completed-task adjustment.
+  - Task-duration caps.
+  - Invalid input handling.
+  - Explanation and method label.
+
+- **test/ai_eval_test.dart**
+  - Reproducible 140-scenario comparison.
+  - Comparison with the fixed 25-minute baseline.
+  - Overshoot and low-energy overload metrics.
+  - Failure-case coverage.
+
+### Study planner tests
+
+- **test/study_planner_test.dart**
+  - Presence of the 30 synthetic scenarios.
+  - Maximum study-block duration.
+  - Weekly availability constraints.
+  - Fixed-block conflict avoidance.
+  - Missing-availability fallback.
+  - Planner and deadline-first baseline metrics.
+
+The current planner tests cover selected behaviors. The scenario dataset is not the same as a completed aggregate evaluation across every scenario.
+
+### Room-status tests
+
+The room-status test suite covers the classification of live, stale, unknown, and unavailable room information.
+
+### Running tests
+
+From the project root:
+
+~~~bash
+flutter test
+~~~
+
+Run static analysis:
+
+~~~bash
+flutter analyze
+~~~
+
+Run the application:
+
+~~~bash
+flutter run
+~~~
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Install:
+
+- Flutter SDK (stable channel).
+- Dart SDK compatible with the Flutter installation.
+- Android Studio or Visual Studio Code.
+- Android emulator or physical Android device.
+- Node.js 22 for Cloud Functions.
+- Firebase CLI.
+- FlutterFire CLI.
+
+### 1. Clone the repository
+
+~~~bash
+git clone https://github.com/sniggy2610-05/MADfinalproject.git
+cd MADfinalproject
+~~~
+
+### 2. Install Flutter dependencies
+
+~~~bash
+flutter pub get
+~~~
+
+### 3. Configure Firebase
+
+The project uses Firebase initialization through **lib/firebase_options.dart**.
+
+For a new Firebase project, install and authenticate the Firebase tools:
+
+~~~bash
+npm install -g firebase-tools
+firebase login
+
+dart pub global activate flutterfire_cli
+flutterfire configure
+~~~
+
+Select the Firebase project and platforms used by your development environment.
+
+Enable the required Firebase services in the Firebase Console. Authentication providers, Storage, Firestore, Messaging, Remote Config, Analytics, and Crashlytics each require their relevant configuration.
+
+### 4. Deploy Firebase rules and functions
+
+After selecting and reviewing the intended Firebase project:
+
+~~~bash
+firebase use --add
+firebase deploy --only firestore,storage,functions
+~~~
+
+Cloud Functions deployment may require an eligible billing plan and appropriate project permissions.
+
+### 5. Configure Remote Config and platform services
+
+Create and publish the Remote Config parameters used by the application. Configure platform-specific messaging and Crashlytics requirements before testing those services on a device.
+
+### 6. Run the application
+
+~~~bash
+flutter run
+~~~
+
+---
+
+## Project Structure
+
+The following is a high-level map of the main project components. Individual files may change as development continues.
+
+~~~
+MADfinalproject/
+│
+├── docs/
+│   └── study-planner.md
+│
+├── functions/
+│   ├── index.js
+│   └── package.json
+│
+├── lib/
+│   ├── main.dart
+│   ├── firebase_options.dart
+│   └── src/
+│       ├── ai_helper.dart
+│       ├── firebase_services.dart
+│       ├── focus_timer_page.dart
+│       ├── room_status.dart
+│       ├── rooms_page.dart
+│       ├── study_planner.dart
+│       └── theme/
+│
+├── test/
+│   ├── ai_eval_test.dart
+│   ├── focus_advice_test.dart
+│   ├── room_status_test.dart
+│   ├── study_planner_test.dart
+│   └── data/
+│       └── study_planner_cases.json
+│
+├── firestore.rules
+├── firestore.indexes.json
+├── storage.rules
+├── firebase.json
+├── pubspec.yaml
+└── README.md
+~~~
+
+---
+
+## Current Limitations and Future Work
+
+The project establishes a foundation for a broader student productivity platform. The following items remain future work or require additional integration and verification:
+
+- Integrate the study-sequence planner into a complete Study Plan screen.
+- Connect planner inputs and generated schedules to authenticated user data.
+- Run and report aggregate results across all 30 synthetic planner scenarios.
+- Implement course groups and group membership management.
+- Add collaborative group scheduling.
+- Implement a synchronized multi-user focus timer.
+- Add conflict detection and reconnect handling for collaborative sessions.
+- Expand room discovery with additional campus locations and verified occupancy data.
+- Complete end-to-end device testing for notifications and Firebase services.
+- Conduct broader usability, accessibility, and offline/restart testing.
+
+The existing individual timer is not a shared timer. The current room occupancy feature uses reported values rather than physical occupancy sensors. The study planner engine is not yet a complete end-user scheduling workflow.
+
+### Course requirement note
+
+The original project proposal and the Firebase implementation checklist should be checked against the instructor's final approved requirements. If the course requires SQLite or SharedPreferences as the authoritative local storage mechanism and prohibits cloud-based app storage, the current Firestore-based task/session architecture may need to be reconciled with that requirement before final submission.
+
+---
+
+## Team Contributions
+
+FlowState combines Flutter application development, Firebase integration, and intelligent planning components.
+
+### Snigdha Addagarla — Application Development and Intelligent Planning
+
+Areas of contribution include:
+
+- Flutter application development and interface integration.
+- Task-management workflows.
+- Focus-session workflows and persistent individual countdown timer.
+- Study-room discovery and occupancy reporting.
+- Room-status classification.
+- Seven-day study-sequence planning engine.
+- Deadline-first baseline and scheduling metrics.
+- Synthetic planner scenarios and automated tests.
+- Explainable focus recommendation logic.
+- Application integration and feature testing.
+
+### Lakshmi Mokshagna Annam — Firebase Integration and Cloud Services
+
+Areas of contribution include:
+
+- Firebase Authentication integration.
+- Cloud Firestore data operations.
+- Firebase Storage integration for task images.
+- Firebase Cloud Messaging integration.
+- Cloud Functions for task and announcement notification workflows.
+- Firebase Remote Config integration.
+- Firebase Analytics integration.
+- Firebase Crashlytics integration.
+- Firestore and Storage security rules.
+- Firebase configuration and integration documentation.
+
+*The team should review this section together and adjust it to reflect the work each member personally completed and verified.*
+
+---
+
+## Acknowledgments
+
+Developed as part of the Mobile Application Development course at Georgia State University.
+
+**FlowState — Organize your work. Find your focus. Build your flow.**
