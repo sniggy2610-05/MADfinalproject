@@ -15,6 +15,7 @@ import 'src/focus_timer_page.dart';
 // Run `flutterfire configure` first to generate lib/firebase_options.dart.
 import 'firebase_options.dart';
 import 'src/theme/app_theme.dart';
+import 'src/rooms_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -91,13 +92,12 @@ class _ShellPageState extends State<ShellPage> {
   void openAlerts() {if (mounted) setState(() => index = 2);}
   @override Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('FlowState')),
-    body: IndexedStack(index: index, children: const [TaskPage(), SessionsPage(), NotificationsPage(), SettingsPage()]),
+    body: IndexedStack(index: index, children: const [TaskPage(), SessionsPage(), NotificationsPage(), SettingsPage(), RoomsPage()]),
     bottomNavigationBar: NavigationBar(selectedIndex:index,onDestinationSelected:(i)=>setState(()=>index=i), destinations: const [
       NavigationDestination(icon: Icon(Icons.checklist),label:'Tasks'),
       NavigationDestination(icon: Icon(Icons.timer),label:'Focus'),
       NavigationDestination(icon: Icon(Icons.notifications),label:'Alerts'),
-      NavigationDestination(icon: Icon(Icons.settings),label:'Settings'),
-    ]));
+      NavigationDestination(icon: Icon(Icons.settings),label:'Settings'), NavigationDestination(icon: Icon(Icons.meeting_room), label: 'Rooms')]));
 }
 class TaskPage extends StatelessWidget {
   const TaskPage({super.key});
